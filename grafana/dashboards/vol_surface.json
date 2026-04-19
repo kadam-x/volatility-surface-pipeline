@@ -1,0 +1,72 @@
+{
+  "dashboard": {
+    "title": "Implied Vol Surface Analytics",
+    "timezone": "browser",
+    "refresh": "5m",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Term Structure (ATM IV by Expiry)",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+        "targets": [
+          {
+            "refId": "A",
+            "type": "json",
+            "source": "url",
+            "url": "/term-structure/SPY",
+            "parser": "json"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Vol Smile - ATM Options",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+        "targets": [
+          {
+            "refId": "A",
+            "type": "json",
+            "source": "url",
+            "url": "/vol-surface/SPY",
+            "parser": "json"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Available Tickers",
+        "type": "table",
+        "gridPos": {"h": 6, "w": 6, "x": 0, "y": 8},
+        "targets": [
+          {
+            "refId": "A",
+            "type": "json",
+            "source": "url",
+            "url": "/tickers",
+            "parser": "json"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "API Health",
+        "type": "stat",
+        "gridPos": {"h": 6, "w": 6, "x": 6, "y": 8},
+        "targets": [
+          {
+            "refId": "A",
+            "type": "json",
+            "source": "url",
+            "url": "/health",
+            "parser": "json"
+          }
+        ]
+      }
+    ],
+    "templating": {
+      "list": []
+    }
+  }
+}
